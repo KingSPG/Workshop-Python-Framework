@@ -1,0 +1,2705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop — Dedicated Python Web &amp; Application Framework</title>
+  <meta name="description" content="Workshop is a dedicated Python framework for dynamic web apps, SaaS platforms, isolated public_html hosting, BaaS REST APIs, and 6-engine SQL databases (SQLite, MySQL, MariaDB, PostgreSQL, MSSQL, Oracle)." />
+  <link rel="icon" type="image/png" href="/public/assets/aistudio/workshop_ms_8a71a585.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>:root {
+  --canvas: #f6f9ff;
+  --surface: #ffffff;
+  --surface-soft: #eff4ff;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --border: #e2e8f0;
+  --border-soft: #edf2f7;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --indigo: #4f46e5;
+  --obsidian: #0b1324;
+  --obsidian-panel: #10192e;
+  --obsidian-border: #1e293b;
+  --max-w: 1200px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+code, pre, .mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Luminous Sky-Blue Mesh Backdrop matching Design Mockup */
+.hero-backdrop {
+  position: relative;
+  background:
+    radial-gradient(64% 62% at 8% 6%, rgba(191, 219, 254, 0.55) 0%, rgba(191, 219, 254, 0) 70%),
+    radial-gradient(58% 62% at 94% 12%, rgba(99, 102, 241, 0.24) 0%, rgba(99, 102, 241, 0) 68%),
+    radial-gradient(52% 48% at 52% 86%, rgba(147, 197, 253, 0.28) 0%, rgba(147, 197, 253, 0) 74%),
+    linear-gradient(180deg, #f3f7ff 0%, #f7faff 60%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.hero-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.035) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 86%);
+  pointer-events: none;
+}
+
+/* 3-Zone Top Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.topbar-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible,
+.tab-btn:focus-visible,
+.tour-btn:focus-visible,
+.preset-btn:focus-visible,
+.arch-step-btn:focus-visible,
+.filter-tab:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.btn-topbar {
+  padding: 8px 16px;
+  font-size: 13.5px;
+  background: var(--obsidian);
+  color: #ffffff;
+  border-radius: 9px;
+  box-shadow: 0 4px 12px rgba(11, 19, 36, 0.16);
+}
+
+.btn-topbar:hover {
+  background: #172542;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.36);
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: var(--ink);
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.btn-dark {
+  background: var(--obsidian);
+  color: #ffffff;
+}
+
+.btn-dark:hover {
+  background: #172542;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 52px 0 34px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 42px;
+  align-items: center;
+}
+
+.hero-kicker {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-title {
+  margin: 0 0 16px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.35rem, 4.15vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.hero-highlight {
+  background: linear-gradient(125deg, #2563eb 0%, #4f46e5 55%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-lead {
+  margin: 0 0 24px;
+  font-size: 15.8px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 540px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-meta-row {
+  margin: 16px 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.hero-meta-line {
+  margin: 0;
+  font-size: 12.6px;
+  color: var(--ink-muted);
+}
+
+.sync-live-btn {
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.sync-live-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #ffffff;
+}
+
+.sync-live-btn.is-syncing svg {
+  animation: wsSpin 700ms linear infinite;
+}
+
+@keyframes wsSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Syntax-Highlighted Dark IDE Code Card matching Design Mockup */
+.code-window {
+  background: var(--obsidian);
+  color: #e2e8f0;
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow:
+    0 24px 54px rgba(15, 23, 42, 0.22),
+    0 0 42px rgba(79, 70, 229, 0.14);
+  animation: wsFloatCard 7s ease-in-out infinite;
+}
+
+.code-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #0f172a;
+  border-bottom: 1px solid var(--obsidian-border);
+}
+
+.chrome-dots {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.chrome-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.chrome-dots span:nth-child(1) { background: #ef4444; }
+.chrome-dots span:nth-child(2) { background: #f59e0b; }
+.chrome-dots span:nth-child(3) { background: #10b981; }
+
+.code-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.code-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 12.2px;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.tab-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tab-btn.is-active {
+  background: rgba(37, 99, 235, 0.28);
+  color: #ffffff;
+}
+
+.code-body-wrap {
+  padding: 16px 18px;
+  min-height: 238px;
+  overflow-x: auto;
+}
+
+.code-body {
+  margin: 0;
+  font-size: 12.8px;
+  line-height: 1.68;
+  color: #e2e8f0;
+  transition: opacity 150ms ease;
+}
+
+.code-line {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.code-ln {
+  color: #475569;
+  user-select: none;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.code-src {
+  white-space: pre;
+  display: block;
+}
+
+.tok-kw { color: #c084fc; }
+.tok-fn { color: #60a5fa; }
+.tok-str { color: #fde047; }
+.tok-num { color: #34d399; }
+.tok-cm { color: #64748b; }
+
+.code-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 16px;
+  background: #0f172a;
+  border-top: 1px solid var(--obsidian-border);
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.copy-btn {
+  border: 1px solid #334155;
+  background: rgba(30, 41, 59, 0.85);
+  color: #f1f5f9;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.copy-btn:hover {
+  background: #334155;
+  border-color: #475569;
+}
+
+/* 4-Card Summary Strip */
+.quick-strip-wrap {
+  position: relative;
+  z-index: 2;
+  padding: 8px 0 42px;
+}
+
+.quick-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.quick-card {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(226, 232, 240, 0.95);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  transition: transform 170ms cubic-bezier(0.16, 1, 0.3, 1), border-color 170ms ease, box-shadow 170ms ease;
+}
+
+.quick-card:hover {
+  transform: translateY(-2.5px);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.09);
+}
+
+.squircle-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sq-blue { background: rgba(37, 99, 235, 0.1); color: #2563eb; }
+.sq-indigo { background: rgba(79, 70, 229, 0.1); color: #4f46e5; }
+.sq-emerald { background: rgba(16, 185, 129, 0.11); color: #059669; }
+.sq-amber { background: rgba(245, 158, 11, 0.12); color: #d97706; }
+.sq-cyan { background: rgba(14, 165, 233, 0.12); color: #0284c7; }
+.sq-rose { background: rgba(244, 63, 94, 0.1); color: #e11d48; }
+
+.quick-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.quick-sub {
+  font-size: 12.2px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+
+/* Band Cadence */
+.band {
+  padding: 58px 0;
+  border-top: 1px solid #eef2f7;
+  background: #ffffff;
+}
+
+.band-tinted {
+  background: var(--canvas);
+}
+
+.band-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.band-accent-line {
+  width: 42px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+  margin-bottom: 12px;
+}
+
+.band-title {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.55rem, 2.45vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+  max-width: 680px;
+  text-wrap: balance;
+}
+
+.band-sub {
+  margin: 0;
+  max-width: 440px;
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+/* Interactive Segmented Filter Bar */
+.filter-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  background: #f1f5f9;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-tab {
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 12.8px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.filter-tab:hover {
+  color: var(--ink);
+}
+
+.filter-tab.is-active {
+  background: #ffffff;
+  color: var(--primary);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+/* 4-Column Airy Capability Cards matching Design Mockup */
+.cap-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.cap-card.is-dimmed {
+  opacity: 0.42;
+  transform: scale(0.985);
+}
+
+.cap-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  text-decoration: none;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+  transition: transform 170ms cubic-bezier(0.16, 1, 0.3, 1), border-color 170ms ease, box-shadow 170ms ease;
+}
+
+.cap-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(37, 99, 235, 0.36);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.08);
+}
+
+.cap-card h3 {
+  margin: 14px 0 6px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--ink);
+}
+
+.cap-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.cap-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 12.2px;
+  color: var(--ink-muted);
+}
+
+.cap-arrow {
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 150ms ease;
+}
+
+.cap-card:hover .cap-arrow {
+  transform: translateX(3px);
+}
+
+/* 8 Integrated Subsystems Grid (2 Columns x 4 Rows) */
+.subsystems-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.subsystem-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.02);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.subsystem-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.35);
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.08);
+}
+
+.subsystem-left {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.subsystem-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.subsystem-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14.8px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.subsystem-desc {
+  font-size: 12.6px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.subsystem-cta {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 6-Database Engines & Polyglot Runtime Strip */
+.db-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.db-engine-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.db-engine-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.36);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.05);
+}
+
+.db-engine-card.is-active-db {
+  border-color: rgba(5, 150, 105, 0.45);
+  background: linear-gradient(180deg, #f4fdf9 0%, #ffffff 100%);
+}
+
+.db-engine-card.is-selected-db {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16), 0 12px 24px rgba(37, 99, 235, 0.08);
+}
+
+.db-inspector {
+  margin-top: 16px;
+  background: var(--obsidian);
+  color: #e2e8f0;
+  border: 1px solid var(--obsidian-border);
+  border-radius: 13px;
+  padding: 16px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.db-inspector-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7dd3fc;
+  letter-spacing: 0.02em;
+  margin-bottom: 4px;
+}
+
+.db-inspector-code {
+  font-size: 12.2px;
+  color: #f8fafc;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.db-engine-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.db-engine-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.db-engine-meta {
+  font-size: 12.2px;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.db-engine-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.48;
+}
+
+.state-ready {
+  font-size: 12px;
+  font-weight: 700;
+  color: #059669;
+  white-space: nowrap;
+}
+
+.state-avail {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+.runtime-strip {
+  margin-top: 18px;
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.runtime-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.runtime-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.runtime-state {
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Workspace Visual Tour (Live Python-Rendered Workshop UI) */
+.tour-grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.tour-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tour-btn {
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.tour-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tour-btn:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+.tour-btn.is-active {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.25);
+}
+
+.tour-btn strong {
+  display: block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tour-btn span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.tour-btn.is-active span {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tour-btn.is-active .squircle-icon {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+/* Mockup Workshop Admin UI Window rendered cleanly in DOM */
+.ws-preview-shell {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f1f5f9;
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.08);
+  display: grid;
+  grid-template-columns: 185px minmax(0, 1fr);
+  min-height: 360px;
+}
+
+.ws-prev-sidebar {
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ws-prev-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 8px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 6px;
+}
+
+.ws-prev-brand img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.ws-prev-nav-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  font-size: 12.2px;
+  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.ws-prev-nav-item:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+}
+
+.ws-prev-nav-item.is-on {
+  background: #b45309;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ws-prev-main {
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ws-prev-topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.ws-prev-content {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+.ws-prev-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ws-prev-kpi {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ws-prev-kpi-ico {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.ws-prev-kpi-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ws-prev-kpi-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.ws-prev-kpi-sub {
+  font-size: 10.8px;
+  color: #059669;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+.ws-prev-body-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 12px;
+  flex: 1;
+}
+
+.ws-prev-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ws-prev-panel h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ws-prev-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.ws-prev-row:last-child {
+  border-bottom: none;
+}
+
+/* Live Python API Playground matching Mockup Bottom Section */
+.sandbox-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.sandbox-panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.sandbox-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sandbox-method {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 9px 10px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.sandbox-endpoint {
+  flex: 1;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 12.8px;
+  color: var(--ink);
+  background: #ffffff;
+  min-width: 0;
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 11.8px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.preset-btn:hover,
+.preset-btn.is-active {
+  background: #eff6ff;
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.sandbox-payload-box {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 11px 13px;
+  background: #f8fafc;
+  color: var(--ink);
+  font-size: 12.5px;
+  line-height: 1.55;
+  resize: vertical;
+  min-height: 90px;
+}
+
+.sandbox-payload-box:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #ffffff;
+}
+
+.sandbox-output {
+  background: var(--obsidian);
+  border: 1px solid var(--obsidian-border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+}
+
+.sandbox-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  background: #0f172a;
+  border-bottom: 1px solid var(--obsidian-border);
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+
+.sandbox-output pre {
+  margin: 0;
+  padding: 16px 18px;
+  font-size: 12.4px;
+  line-height: 1.62;
+  color: #e2e8f0;
+  overflow: auto;
+  flex: 1;
+  min-height: 224px;
+  max-height: 360px;
+}
+
+.json-key { color: #93c5fd; }
+.json-str { color: #fde047; }
+.json-num { color: #34d399; }
+.json-bool { color: #c084fc; }
+.json-null { color: #94a3b8; }
+
+/* Footer with Luminous Indigo/Blue Swirl Accent */
+.footer {
+  position: relative;
+  background: var(--obsidian);
+  color: #cbd5e1;
+  padding: 40px 0;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 170px;
+  background:
+    radial-gradient(45% 95% at 88% 100%, rgba(79, 70, 229, 0.48) 0%, rgba(37, 99, 235, 0.16) 52%, transparent 100%),
+    radial-gradient(35% 75% at 62% 100%, rgba(56, 189, 248, 0.18) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.footer-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-brand img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #cbd5e1;
+  transition: color 140ms ease;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+/* Smooth Compositor-Only Animations */
+@keyframes wsFloatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes wsRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  animation: wsRiseIn 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-ready {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .topbar {
+    position: static;
+  }
+  .code-window {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .code-window, .hero-animate { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+
+/* Responsive */
+@media (max-width: 1060px) {
+  .cap-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .db-grid-6 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .hero-grid,
+  .tour-grid,
+  .sandbox-grid,
+  .ws-prev-shell,
+  .ws-prev-body-grid,
+  .db-inspector {
+    grid-template-columns: 1fr;
+  }
+  .quick-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .subsystems-grid {
+    grid-template-columns: 1fr;
+  }
+  .ws-prev-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .container, .topbar-inner {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .quick-strip,
+  .cap-grid-4,
+  .db-grid-6 {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand-mark">
+        <img src="/public/assets/aistudio/workshop_ms_8a71a585.png" alt="Workshop" width="28" height="28" referrerpolicy="no-referrer" />
+        <span>Workshop</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#solutions">Solutions</a>
+        <a href="#subsystems">Facilities</a>
+        <a href="#databases">Databases</a>
+        <a href="#workspace">Workspace</a>
+        <a href="#live-runtime">Live Sandbox</a>
+      </nav>
+      <a href="/ws-admin/" class="btn btn-topbar">Admin Console &rarr;</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero-backdrop">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-animate">
+            <p class="hero-kicker tabular">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              <span>Workshop 1.0.0 &middot; Python 3.11.2 &middot; 6-Engine SQL</span>
+            </p>
+            <h1 class="hero-title">
+              A dedicated <span class="hero-highlight">Python</span> framework for web or mobile apps, SaaS, software and APIs.
+            </h1>
+            <p class="hero-lead">
+              One cohesive Python control plane for building dynamic websites, multi-tenant SaaS software, headless REST APIs, isolated <code>public_html</code> virtual hosts, desktop installers, and portable 6-engine SQL databases.
+            </p>
+            <div class="hero-actions">
+              <a href="/ws-admin/" class="btn btn-primary">Open Admin Console &rarr;</a>
+              <a href="#live-runtime" class="btn btn-secondary">View Live Python Sandbox</a>
+            </div>
+            <div class="hero-meta-row">
+              <p class="hero-meta-line tabular" id="hero-meta-line">
+                Active root: public_html/workshop-framework &middot; Active DB: SQLite 3.40.1 (18 tables) &middot; Founder: Delowar Hossen
+              </p>
+              <button type="button" class="sync-live-btn tabular" id="sync-telemetry-btn" title="Fetch live state from /api/framework-status">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                <span id="sync-telemetry-lbl">Sync Live Telemetry</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="code-window hero-animate" style="animation-delay:80ms;" aria-label="Interactive Workshop Python Code">
+            <div class="code-chrome">
+              <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="code-tabs" role="tablist">
+                <button type="button" class="tab-btn is-active" data-tab="handler">app.py</button>
+                <button type="button" class="tab-btn" data-tab="database">db_dialects.py</button>
+                <button type="button" class="tab-btn" data-tab="baas">baas_api.py</button>
+                <button type="button" class="tab-btn" data-tab="hooks">hooks.py</button>
+              </div>
+              <span style="font-size:11.5px;color:#34d399;font-weight:600;white-space:nowrap;">Python 3.11.2</span>
+            </div>
+            <div class="code-body-wrap">
+              <div class="code-body mono" id="code-display"></div>
+            </div>
+            <div class="code-footer">
+              <span id="code-caption">Native public_html request handler</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+                <code class="mono" id="code-path" style="color:#7dd3fc;">public_html/workshop-framework/app.py</code>
+                <button type="button" class="copy-btn" id="run-code-btn">Run</button>
+                <button type="button" class="copy-btn" id="copy-code-btn">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-strip-wrap" aria-label="Live Runtime Summary">
+        <div class="container quick-strip">
+          <a href="#live-runtime" class="quick-card">
+            <span class="squircle-icon sq-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </span>
+            <div>
+              <div class="quick-title tabular">Python 3.11.2</div>
+              <div class="quick-sub" id="kpi-runtimes-sub">Linux x86_64 &middot; 4 Runtimes</div>
+            </div>
+          </a>
+          <a href="#databases" class="quick-card">
+            <span class="squircle-icon sq-indigo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/></svg>
+            </span>
+            <div>
+              <div class="quick-title tabular" id="kpi-db-title">6 SQL Engines &middot; SQLITE</div>
+              <div class="quick-sub">SQLite, MySQL, MariaDB, Postgres, MSSQL, Oracle</div>
+            </div>
+          </a>
+          <a href="#workspace" class="quick-card">
+            <span class="squircle-icon sq-emerald">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+            </span>
+            <div>
+              <div class="quick-title tabular" id="kpi-sites-title">3 Sites &middot; 2 Apps</div>
+              <div class="quick-sub" id="kpi-sites-sub">1 BaaS Model &middot; 18 Tables</div>
+            </div>
+          </a>
+          <a href="#subsystems" class="quick-card">
+            <span class="squircle-icon sq-amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6.5v5.2c0 5.1 3.4 9.1 8 10.3 4.6-1.2 8-5.2 8-10.3V6.5z"/></svg>
+            </span>
+            <div>
+              <div class="quick-title tabular" id="kpi-plugins-title">2 Active Plugins</div>
+              <div class="quick-sub" id="kpi-plugins-sub">0 Actions &middot; WAF Active (paranoid)</div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <section id="solutions" class="band">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <div class="band-accent-line"></div>
+            <h2 class="band-title">From dynamic Python portals to multi-tenant client hosting and headless backends.</h2>
+          </div>
+          <p class="band-sub">
+            Every core capability runs natively inside Workshop without stitching external frameworks together.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter Platform Solutions">
+          <button type="button" class="filter-tab is-active" data-filter="all">All Capabilities</button>
+          <button type="button" class="filter-tab" data-filter="saas">Web &amp; SaaS</button>
+          <button type="button" class="filter-tab" data-filter="api">APIs &amp; BaaS</button>
+          <button type="button" class="filter-tab" data-filter="hosting">Hosting &amp; Virtual Hosts</button>
+          <button type="button" class="filter-tab" data-filter="desktop">Desktop &amp; Tunnels</button>
+        </div>
+
+        <div class="cap-grid-4 reveal-ready">
+          <a href="/ws-admin/app-studio" class="cap-card" data-group="saas">
+            <div>
+              <span class="squircle-icon sq-blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+              </span>
+              <h3>Full-Stack Python Portals &amp; SaaS</h3>
+              <p>Deploy App Studio blueprints at <code>/apps/&lt;slug&gt;/</code> with RBAC, PBKDF2-SHA256 auth &amp; multi-tenant isolation.</p>
+            </div>
+            <div class="cap-card-foot">
+              <span class="mono">/ws-admin/app-studio</span>
+              <span class="cap-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="/ws-admin/baas-models" class="cap-card" data-group="api">
+            <div>
+              <span class="squircle-icon sq-indigo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <h3>Instant Collection &amp; REST APIs</h3>
+              <p>Auto-publish <code>/ws-json/ws/v2/</code> and BaaS <code>/ws-json/app/v1/*</code> CRUD APIs with Bearer keys &amp; webhooks.</p>
+            </div>
+            <div class="cap-card-foot">
+              <span class="mono">/ws-json/app/v1/*</span>
+              <span class="cap-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="/ws-admin/public-html" class="cap-card" data-group="hosting">
+            <div>
+              <span class="squircle-icon sq-emerald">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18"/></svg>
+              </span>
+              <h3>Custom Domain Virtual Hosts</h3>
+              <p>Host isolated folders inside <code>public_html</code> with cPanel File Manager, ZIP tools, and domain routing.</p>
+            </div>
+            <div class="cap-card-foot">
+              <span class="mono">/ws-admin/public-html</span>
+              <span class="cap-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+
+          <a href="/ws-admin/app-builder" class="cap-card" data-group="desktop">
+            <div>
+              <span class="squircle-icon sq-amber">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+              </span>
+              <h3>Desktop Installers &amp; Edge Tunnel</h3>
+              <p>Package standalone Windows <code>.exe</code>, macOS <code>.dmg</code>, and Linux <code>.AppImage</code> or share over Cloudflare HTTPS.</p>
+            </div>
+            <div class="cap-card-foot">
+              <span class="mono">/ws-admin/app-builder</span>
+              <span class="cap-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="subsystems" class="band band-tinted">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <div class="band-accent-line"></div>
+            <h2 class="band-title">Eight integrated subsystems built into the Workshop control plane.</h2>
+          </div>
+          <p class="band-sub">
+            Every subsystem runs cleanly out of a single Python server with zero external orchestration required.
+          </p>
+        </div>
+
+        <div class="subsystems-grid reveal-ready">
+          
+        <a href="/ws-admin/public-html" class="subsystem-item">
+          <div class="subsystem-left">
+            <span class="subsystem-num tabular">01</span>
+            <span class="squircle-icon sq-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" stroke="currentColor" stroke-width="1.9" fill="none"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <div class="subsystem-title">public_html Portal &amp; Hosting</div>
+              <div class="subsystem-desc">Folder-isolated projects, cPanel file manager, inline editor &amp; domain bindings.</div>
+            </div>
+          </div>
+          <span class="subsystem-cta">Open Portal &rarr;</span>
+        </a>
+        
+        <a href="/ws-admin/public-html?tab=runtime" class="subsystem-item">
+          <div class="subsystem-left">
+            <span class="subsystem-num tabular">02</span>
+            <span class="squircle-icon sq-indigo">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><polyline points="8 8 4 12 8 16" stroke="currentColor" stroke-width="2" fill="none"/><polyline points="16 8 20 12 16 16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <div class="subsystem-title">Polyglot Engine &amp; Supervisor</div>
+              <div class="subsystem-desc">Run Python WSGI, Node.js, Bun/TS, PHP, Go, C/C++, Rust &amp; Ruby processes.</div>
+            </div>
+          </div>
+          <span class="subsystem-cta">Manage Engine &rarr;</span>
+        </a>
+        
+        <a href="/ws-admin/app-studio" class="subsystem-item">
+          <div class="subsystem-left">
+            <span class="subsystem-num tabular">03</span>
+            <span class="squircle-icon sq-cyan">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M9 9l3 3-3 3M13 15h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <div class="subsystem-title">App Studio &amp; 1-Click Blueprints</div>
+              <div class="subsystem-desc">Mount multi-tenant SaaS templates &amp; MVC apps cleanly at /apps/&lt;slug&gt;/.</div>
+            </div>
+          </div>
+          <span class="subsystem-cta">Open App Studio &rarr;</span>
+        </a>
+        
+        <a href="/ws-admin/baas-models" class="subsystem-item">
+          <div class="subsystem-left">
+            <span class="subsystem-num tabular">04</span>
+            <span class="squircle-icon sq-amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <div class="subsystem-title">Dynamic BaaS Models &amp; Keys</div>
+              <div class="subsystem-desc">Auto-generate /ws-json/app/v1/* CRUD APIs, Bearer keys &amp; event webhooks.</div>
+            </div>
+          </div>
+          <span class="subsystem-cta">Manage Keys &rarr;</span>
+        </a>
+        
+        <a href="/ws-admin/database" class="subsystem-item">
+          <div class="subsystem-left">
+            <span class="subsystem-num tabular">05</span>
+            <span class="squircle-icon sq-emerald">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13" stroke="currentColor" stroke-width="1.9" fill="none"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <div class="subsystem-title">6-Engine Database &amp; SQL Studio</div>
+              <div class="subsystem-desc">Switch cleanly across SQLite, MySQL, MariaDB, PostgreSQL, MSSQL &amp; Oracle.</div>
+            </div>
+          </div>
+          <span class="subsystem-cta">Open SQL Studio &rarr;</span>
+        </a>
+        
+        <a href="/ws-admin/plugins" class="subsystem-item">
+          <div class="subsystem-left">
+            <span class="subsystem-num tabular">06</span>
+            <span class="squircle-icon sq-blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v4M15 3v4M6 7h12v4a6 6 0 0 1-12 0zM12 17v4" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <div class="subsystem-title">Native Python Plugin &amp; Hook System</div>
+              <div class="subsystem-desc">Extend core actions, filters &amp; shortcodes cleanly in Python via ws_includes.hooks.</div>
+            </div>
+          </div>
+          <span class="subsystem-cta">Manage Plugins &rarr;</span>
+        </a>
+        
+        <a href="/ws-admin/security" class="subsystem-item">
+          <div class="subsystem-left">
+            <span class="subsystem-num tabular">07</span>
+            <span class="squircle-icon sq-rose">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6.5v5.2c0 5.1 3.4 9.1 8 10.3 4.6-1.2 8-5.2 8-10.3V6.5z" stroke="currentColor" stroke-width="1.9" fill="none"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <div class="subsystem-title">Enterprise Security Shield (WAF)</div>
+              <div class="subsystem-desc">Blocks SQLi, XSS, path traversal &amp; .env leaks with PBKDF2-SHA256 &amp; RBAC.</div>
+            </div>
+          </div>
+          <span class="subsystem-cta">Security Center &rarr;</span>
+        </a>
+        
+        <a href="/ws-admin/app-builder" class="subsystem-item">
+          <div class="subsystem-left">
+            <span class="subsystem-num tabular">08</span>
+            <span class="squircle-icon sq-indigo">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <div class="subsystem-title">Desktop OS Packager &amp; HTTPS Tunnel</div>
+              <div class="subsystem-desc">Build Windows .exe, macOS .dmg, Linux .AppImage &amp; Cloudflare HTTPS tunnels.</div>
+            </div>
+          </div>
+          <span class="subsystem-cta">Package Tools &rarr;</span>
+        </a>
+        
+        </div>
+      </div>
+    </section>
+
+    <section id="databases" class="band">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <div class="band-accent-line"></div>
+            <h2 class="band-title">Six portable SQL database engines &amp; polyglot runtime matrix.</h2>
+          </div>
+          <p class="band-sub tabular">
+            Currently active: <strong>SQLite 3.40.1</strong> &middot; 18 schema tables &middot; 75 rows (4.0 KB).
+          </p>
+        </div>
+
+        <div class="db-grid-6 reveal-ready">
+          
+        <button type="button" class="db-engine-card is-active-db is-selected-db" data-engine="sqlite">
+          <div>
+            <div class="db-engine-top">
+              <div class="db-engine-title">SQLite (Built-in)</div>
+              <span class="state-ready">
+                Active Now
+              </span>
+            </div>
+            <div class="db-engine-meta">
+              <span class="mono">Driver: sqlite3</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="tabular">Local File DB</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Zero-Config Local</span>
+            </div>
+          </div>
+          <p class="db-engine-desc">Fast embedded file database stored directly inside ws-content/.</p>
+        </button>
+        
+        <button type="button" class="db-engine-card " data-engine="mysql">
+          <div>
+            <div class="db-engine-top">
+              <div class="db-engine-title">MySQL 5.7 / 8.0+</div>
+              <span class="state-avail">
+                Selectable
+              </span>
+            </div>
+            <div class="db-engine-meta">
+              <span class="mono">Driver: pymysql</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="tabular">Port 3306</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>MySQL InnoDB</span>
+            </div>
+          </div>
+          <p class="db-engine-desc">High-throughput MySQL InnoDB utf8mb4_unicode_ci backend for Workshop apps.</p>
+        </button>
+        
+        <button type="button" class="db-engine-card " data-engine="mariadb">
+          <div>
+            <div class="db-engine-top">
+              <div class="db-engine-title">MariaDB 10 / 11+</div>
+              <span class="state-avail">
+                Selectable
+              </span>
+            </div>
+            <div class="db-engine-meta">
+              <span class="mono">Driver: pymysql</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="tabular">Port 3306</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Open-Source MySQL</span>
+            </div>
+          </div>
+          <p class="db-engine-desc">Drop-in open-source MariaDB engine with full Workshop schema mapping.</p>
+        </button>
+        
+        <button type="button" class="db-engine-card " data-engine="postgresql">
+          <div>
+            <div class="db-engine-top">
+              <div class="db-engine-title">PostgreSQL (Postgres / Supabase / Neon)</div>
+              <span class="state-avail">
+                Selectable
+              </span>
+            </div>
+            <div class="db-engine-meta">
+              <span class="mono">Driver: psycopg2</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="tabular">Port 5432</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Enterprise ACID</span>
+            </div>
+          </div>
+          <p class="db-engine-desc">Production PostgreSQL with SSL support and full Workshop table mapping.</p>
+        </button>
+        
+        <button type="button" class="db-engine-card " data-engine="mssql">
+          <div>
+            <div class="db-engine-top">
+              <div class="db-engine-title">Microsoft SQL Server / Azure SQL</div>
+              <span class="state-avail">
+                Selectable
+              </span>
+            </div>
+            <div class="db-engine-meta">
+              <span class="mono">Driver: pymssql</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="tabular">Port 1433</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Enterprise Windows</span>
+            </div>
+          </div>
+          <p class="db-engine-desc">Enterprise T-SQL engine with native Workshop schema support.</p>
+        </button>
+        
+        <button type="button" class="db-engine-card " data-engine="oracle">
+          <div>
+            <div class="db-engine-top">
+              <div class="db-engine-title">Oracle Database (19c / 21c / 23ai)</div>
+              <span class="state-avail">
+                Selectable
+              </span>
+            </div>
+            <div class="db-engine-meta">
+              <span class="mono">Driver: oracledb</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="tabular">Port 1521</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Enterprise Thin Client</span>
+            </div>
+          </div>
+          <p class="db-engine-desc">Pure Python Oracle Thin Mode connection without external client libs.</p>
+        </button>
+        
+        </div>
+
+        <div class="db-inspector" id="db-inspector" aria-live="polite">
+          <div>
+            <div class="db-inspector-lbl" id="db-insp-name">Selected Engine &middot; DSN String</div>
+            <div class="db-inspector-code mono" id="db-insp-dsn">sqlite:///ws-content/workshop.sqlite</div>
+          </div>
+          <div>
+            <div class="db-inspector-lbl">Generated Dialect Syntax</div>
+            <div class="db-inspector-code mono" id="db-insp-sql">INSERT ... ON CONFLICT(option_name) DO UPDATE SET option_value = excluded.option_value</div>
+          </div>
+          <button type="button" class="btn btn-primary" style="padding:8px 14px;font-size:12.5px;" id="test-db-playground-btn">
+            Query in Playground &rarr;
+          </button>
+        </div>
+
+        <div class="runtime-strip reveal-ready">
+          <div style="font-size:13.5px;font-weight:700;color:var(--ink);white-space:nowrap;">
+            Polyglot <code>public_html</code> Runtimes:
+          </div>
+          <div class="runtime-list">
+            
+        <div class="runtime-item">
+          <span>Python 3</span>
+          <span class="runtime-state state-ready">
+            (Detected)
+          </span>
+        </div>
+        
+        <div class="runtime-item">
+          <span>Node.js</span>
+          <span class="runtime-state state-ready">
+            (Detected)
+          </span>
+        </div>
+        
+        <div class="runtime-item">
+          <span>Bun / TypeScript</span>
+          <span class="runtime-state state-ready">
+            (Detected)
+          </span>
+        </div>
+        
+        <div class="runtime-item">
+          <span>PHP</span>
+          <span class="runtime-state state-avail">
+            (Supported)
+          </span>
+        </div>
+        
+        <div class="runtime-item">
+          <span>C / C++ (GCC)</span>
+          <span class="runtime-state state-ready">
+            (Detected)
+          </span>
+        </div>
+        
+        <div class="runtime-item">
+          <span>Go</span>
+          <span class="runtime-state state-avail">
+            (Supported)
+          </span>
+        </div>
+        
+        <div class="runtime-item">
+          <span>Rust</span>
+          <span class="runtime-state state-avail">
+            (Supported)
+          </span>
+        </div>
+        
+        <div class="runtime-item">
+          <span>Ruby</span>
+          <span class="runtime-state state-avail">
+            (Supported)
+          </span>
+        </div>
+        
+          </div>
+          <a href="/ws-admin/database" class="subsystem-cta">Open 6-Engine SQL Studio &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="workspace" class="band band-tinted">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <div class="band-accent-line"></div>
+            <h2 class="band-title">Inspect every administrative workspace built in Python.</h2>
+          </div>
+          <p class="band-sub">
+            Live workspace previews rendered directly from Workshop's current database, apps, and hosting configuration.
+          </p>
+        </div>
+
+        <div class="tour-grid reveal-ready">
+          <div class="tour-list" role="tablist" aria-label="Workspace Screens">
+            <button type="button" class="tour-btn is-active" data-view="overview">
+              <div class="tour-btn-left">
+                <span class="squircle-icon sq-blue" style="width:36px;height:36px;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg>
+                </span>
+                <div>
+                  <strong>Control Plane Overview</strong>
+                  <span>Real KPIs, routes &amp; system status</span>
+                </div>
+              </div>
+              <span aria-hidden="true">&rsaquo;</span>
+            </button>
+
+            <button type="button" class="tour-btn" data-view="pub">
+              <div class="tour-btn-left">
+                <span class="squircle-icon sq-emerald" style="width:36px;height:36px;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg>
+                </span>
+                <div>
+                  <strong>public_html File Manager</strong>
+                  <span>Isolated projects &amp; domains</span>
+                </div>
+              </div>
+              <span aria-hidden="true">&rsaquo;</span>
+            </button>
+
+            <button type="button" class="tour-btn" data-view="studio">
+              <div class="tour-btn-left">
+                <span class="squircle-icon sq-indigo" style="width:36px;height:36px;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </span>
+                <div>
+                  <strong>App Studio &amp; Runtime</strong>
+                  <span>Mounted apps, BaaS &amp; plugins</span>
+                </div>
+              </div>
+              <span aria-hidden="true">&rsaquo;</span>
+            </button>
+
+            <button type="button" class="tour-btn" data-view="db">
+              <div class="tour-btn-left">
+                <span class="squircle-icon sq-amber" style="width:36px;height:36px;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/></svg>
+                </span>
+                <div>
+                  <strong>6-Engine SQL Studio</strong>
+                  <span>SQLite, MySQL, MariaDB, PG, MSSQL, Oracle</span>
+                </div>
+              </div>
+              <span aria-hidden="true">&rsaquo;</span>
+            </button>
+          </div>
+
+          <div class="ws-preview-shell" id="ws-preview-shell">
+            <aside class="ws-prev-sidebar">
+              <div class="ws-prev-brand">
+                <img src="/public/assets/aistudio/workshop_ms_8a71a585.png" alt="Workshop" width="22" height="22" referrerpolicy="no-referrer" />
+                <span>Workshop</span>
+              </div>
+              <button type="button" class="ws-prev-nav-item is-on" data-side="overview">Dashboard</button>
+              <button type="button" class="ws-prev-nav-item" data-side="pub">Public html</button>
+              <button type="button" class="ws-prev-nav-item" data-side="studio">App Studio</button>
+              <button type="button" class="ws-prev-nav-item" data-side="db">Database</button>
+              <button type="button" class="ws-prev-nav-item" data-side="plugins">Plugins (2)</button>
+              <button type="button" class="ws-prev-nav-item" data-side="security">Security Shield</button>
+              <button type="button" class="ws-prev-nav-item" data-side="desktop">Desktop &amp; Tunnel</button>
+            </aside>
+            <div class="ws-prev-main">
+              <div class="ws-prev-topbar">
+                <strong style="color:var(--ink);" id="prev-screen-title">Control Plane Overview</strong>
+                <a href="/ws-admin/" class="mono" style="font-size:11.5px;color:var(--primary);text-decoration:none;font-weight:600;" id="prev-screen-url">/ws-admin/ &rarr;</a>
+              </div>
+              <div class="ws-prev-content" id="prev-screen-body"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="live-runtime" class="band">
+      <div class="container">
+        <div class="band-head">
+          <div>
+            <div class="band-accent-line"></div>
+            <h2 class="band-title">Live Python API Playground.</h2>
+          </div>
+          <p class="band-sub">
+            Execute real POST requests against <code>public_html/workshop-framework/app.py</code> and inspect live JSON telemetry.
+          </p>
+        </div>
+
+        <div class="sandbox-grid reveal-ready">
+          <form id="sandbox-form" class="sandbox-panel">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="sandbox-top-row">
+                <span class="sandbox-method">POST</span>
+                <div class="sandbox-endpoint mono">/api/framework-demo</div>
+                <button type="submit" class="btn btn-primary" style="padding:9px 16px;" id="sandbox-send-btn">Send</button>
+              </div>
+              <div class="preset-row" role="group" aria-label="Operation Presets">
+                <button type="button" class="preset-btn is-active" data-op="context">Request &amp; SHA-256</button>
+                <button type="button" class="preset-btn" data-op="database">6-Engine Database Query</button>
+                <button type="button" class="preset-btn" data-op="architecture">Architecture &amp; Drivers</button>
+                <button type="button" class="preset-btn" data-op="hooks">Hooks &amp; Plugins</button>
+              </div>
+              <input type="hidden" id="op-select" name="operation" value="context" />
+              <div>
+                <label for="payload-input" style="display:block;font-size:12.2px;font-weight:600;color:var(--ink-muted);margin-bottom:5px;">Request Payload</label>
+                <textarea id="payload-input" name="payload" class="sandbox-payload-box mono" rows="3">Hello from Workshop Python Framework</textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-dark" style="width:100%;" id="sandbox-submit">Execute Python Handler &rarr;</button>
+          </form>
+
+          <div class="sandbox-output">
+            <div class="sandbox-meta">
+              <span class="mono tabular" id="sandbox-latency" style="color:#34d399;font-weight:600;">200 OK &middot; Ready</span>
+              <button type="button" class="copy-btn" id="copy-sandbox-btn">Copy</button>
+            </div>
+            <pre class="mono" id="sandbox-result"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/public/assets/aistudio/workshop_ms_8a71a585.png" alt="Workshop" width="28" height="28" referrerpolicy="no-referrer" />
+        <div>
+          <strong style="color:#ffffff;">Workshop</strong>
+          <span style="margin-left:10px;font-size:13px;color:#94a3b8;">Build. Deploy. Scale. With Python. &middot; Founder: Delowar Hossen</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="/ws-admin/">Admin Console</a>
+        <a href="/ws-admin/public-html">public_html</a>
+        <a href="/ws-admin/app-studio">App Studio</a>
+        <a href="/ws-admin/database">SQL Studio</a>
+        <a href="/ws-admin/docs">Docs</a>
+        <a href="/ws-json/ws/v2/">REST API v2</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var BASE = window.location.pathname.indexOf('/public_html/workshop-framework') === 0
+        ? '/public_html/workshop-framework'
+        : '';
+      var LIVE = {"version": "1.0.0", "python_version": "3.11.2", "os": "Linux x86_64", "db": {"engine": "SQLITE", "server_version": "SQLite 3.40.1", "table_count": 18, "total_rows": 75, "storage_size": "4.0 KB", "all_engines": [{"key": "sqlite", "label": "SQLite (Built-in)", "driver": "sqlite3", "port": 0, "badge": "Zero-Config Local", "is_active": true, "ready": true}, {"key": "mysql", "label": "MySQL 5.7 / 8.0+", "driver": "pymysql", "port": 3306, "badge": "MySQL InnoDB", "is_active": false, "ready": false}, {"key": "mariadb", "label": "MariaDB 10 / 11+", "driver": "pymysql", "port": 3306, "badge": "Open-Source MySQL", "is_active": false, "ready": false}, {"key": "postgresql", "label": "PostgreSQL (Postgres / Supabase / Neon)", "driver": "psycopg2", "port": 5432, "badge": "Enterprise ACID", "is_active": false, "ready": false}, {"key": "mssql", "label": "Microsoft SQL Server / Azure SQL", "driver": "pymssql", "port": 1433, "badge": "Enterprise Windows", "is_active": false, "ready": false}, {"key": "oracle", "label": "Oracle Database (19c / 21c / 23ai)", "driver": "oracledb", "port": 1521, "badge": "Enterprise Thin Client", "is_active": false, "ready": false}]}, "metrics": {"public_html_projects": 3, "domain_bindings": 1, "studio_apps": 2, "baas_collections": 1, "api_keys": 0, "webhooks": 0, "active_plugins": 2, "total_plugins": 2, "registered_actions": 0, "registered_filters": 0, "shortcodes": 0, "published_posts": 2, "published_pages": 3, "users": 2, "managed_services": 2}, "projects": [{"name": "demo-live-suite", "url": "/public_html/demo-live-suite/", "size_kb": 81.9, "is_dir": true}, {"name": "sample-calculator-app", "url": "/public_html/sample-calculator-app/", "size_kb": 0.1, "is_dir": true}, {"name": "workshop-framework", "url": "/", "size_kb": 271.7, "is_dir": true}], "apps": [{"slug": "demo-android", "name": "Pulse Android Hub (Demo)", "stack": "python", "route": "/apps/demo-android/"}, {"slug": "enterprise-erp", "name": "Enterprise Erp", "stack": "python", "route": "/apps/enterprise-erp/"}], "plugins": [{"name": "Hello Workshop", "active": true}, {"name": "Workshop SEO & OpenGraph", "active": true}], "runtimes": ["Python 3", "Node.js", "Bun / TypeScript", "C / C++ (GCC)"], "security": {"waf_enabled": true, "firewall_mode": "paranoid"}};
+
+      // Syntax-highlighted Hero IDE Code Switcher (using 100% real Workshop APIs)
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      function highlightPy(lines) {
+        return lines.map(function (ln, idx) {
+          var s = esc(ln);
+          s = s.replace(/(#.*)$/, '<span class="tok-cm">$1</span>');
+          s = s.replace(/(&quot;[^&]*?&quot;|"[^"]*?"|'[^']*?')/g, '<span class="tok-str">$1</span>');
+          s = s.replace(/\b(from|import|def|return|if|else|for|in|and|True|False)\b/g, '<span class="tok-kw">$1</span>');
+          s = s.replace(/\b(handle_request|query|get_var|get_database_stats|is_driver_available|add_action|add_shortcode|render_view)\b/g, '<span class="tok-fn">$1</span>');
+          s = s.replace(/\b(200|3000|3306|5432|1433|1521|5)\b/g, '<span class="tok-num">$1</span>');
+          return '<div class="code-line"><span class="code-ln">' + (idx + 1) + '</span><span class="code-src">' + (s || ' ') + '</span></div>';
+        }).join('');
+      }
+
+      var SNIPPETS = {
+        handler: {
+          caption: 'Native public_html request handler',
+          path: 'public_html/workshop-framework/app.py',
+          lines: [
+            'def handle_request(ctx):',
+            '    subpath = ctx.get("subpath", "/")',
+            '    method = ctx.get("method", "GET")',
+            '',
+            '    if subpath == "/api/framework-status":',
+            '        return 200, "application/json", {',
+            '            "framework": "Workshop",',
+            '            "python": "' + LIVE.python_version + '",',
+            '            "method": method',
+            '        }, {}'
+          ]
+        },
+        database: {
+          caption: '6-Engine SQL abstraction across SQLite, MySQL, MariaDB, PostgreSQL, MSSQL & Oracle',
+          path: 'ws_includes/db_dialects.py',
+          lines: [
+            'from ws_includes.db_dialects import SUPPORTED_DATABASES',
+            'from ws_includes.db import wsdb, get_option',
+            '',
+            '# Active: ' + LIVE.db.server_version + ' (' + LIVE.db.table_count + ' tables)',
+            'rows = wsdb.query(',
+            '    "SELECT ID, post_title FROM ws_posts WHERE post_status = ? LIMIT 5",',
+            '    ("publish",)',
+            ')',
+            'engines = list(SUPPORTED_DATABASES.keys())'
+          ]
+        },
+        baas: {
+          caption: 'Instant BaaS Collection CRUD API with scoped Bearer authentication',
+          path: '/ws-json/app/v1/<collection>',
+          lines: [
+            'from ws_compat.framework_bridge import list_collections, list_mounted_apps',
+            '',
+            '# Live Collections: ' + LIVE.metrics.baas_collections + ', Mounted Apps: ' + LIVE.metrics.studio_apps,
+            'collections = list_collections()',
+            'apps = list_mounted_apps()',
+            '# Auto-routed REST: /ws-json/app/v1/<collection>',
+            '# Core REST v2:     /ws-json/ws/v2/'
+          ]
+        },
+        hooks: {
+          caption: 'Native Python plugin actions, filters & shortcodes',
+          path: 'ws-content/plugins/ & ws_includes/hooks.py',
+          lines: [
+            'from ws_includes.hooks import add_action, add_filter, add_shortcode',
+            '',
+            'def on_admin_banner():',
+            '    return "Workshop Control Plane Active"',
+            '',
+            'add_action("admin_notices", on_admin_banner)',
+            'add_shortcode("ws_badge", lambda a, text="": f"<span>{text}</span>")'
+          ]
+        }
+      };
+
+      var codeDisplay = document.getElementById('code-display');
+      var codeCaption = document.getElementById('code-caption');
+      var codePath = document.getElementById('code-path');
+      var copyBtn = document.getElementById('copy-code-btn');
+      var runCodeBtn = document.getElementById('run-code-btn');
+      var tabBtns = document.querySelectorAll('.tab-btn');
+      var activeCodeTab = 'handler';
+      var currentRawCode = '';
+
+      function setSnippet(key) {
+        activeCodeTab = key || 'handler';
+        var s = SNIPPETS[activeCodeTab] || SNIPPETS.handler;
+        currentRawCode = s.lines.join('\n');
+        codeDisplay.style.opacity = '0.6';
+        codeDisplay.innerHTML = highlightPy(s.lines);
+        codeCaption.textContent = s.caption;
+        codePath.textContent = s.path;
+        requestAnimationFrame(function () { codeDisplay.style.opacity = '1'; });
+      }
+      setSnippet('handler');
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          setSnippet(btn.getAttribute('data-tab'));
+        });
+      });
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(currentRawCode).then(function () {
+            copyBtn.textContent = 'Copied';
+            setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+          }).catch(function () {});
+        }
+      });
+
+      if (runCodeBtn) {
+        runCodeBtn.addEventListener('click', function () {
+          var mapOp = { handler: 'context', database: 'database', baas: 'architecture', hooks: 'hooks' };
+          var op = mapOp[activeCodeTab] || 'context';
+          var secEl = document.getElementById('live-runtime');
+          if (secEl) secEl.scrollIntoView({ behavior: 'smooth' });
+          triggerSandboxPreset(op);
+        });
+      }
+
+      // Interactive Solutions Filter Tabs
+      var filterTabs = document.querySelectorAll('.filter-tab');
+      var capCards = document.querySelectorAll('.cap-card[data-group]');
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var f = tab.getAttribute('data-filter') || 'all';
+          filterTabs.forEach(function (t) { t.classList.remove('is-active'); });
+          tab.classList.add('is-active');
+          capCards.forEach(function (c) {
+            var grp = c.getAttribute('data-group');
+            c.classList.toggle('is-dimmed', f !== 'all' && grp !== f);
+          });
+        });
+      });
+
+      // Interactive 6-Engine Database Inspector
+      var dbSpecs = {
+        sqlite: {
+          name: 'SQLite 3 · Local File DB (sqlite3)',
+          dsn: 'sqlite:///ws-content/workshop.sqlite',
+          sql: 'INSERT INTO ws_options ... ON CONFLICT(option_name) DO UPDATE SET option_value = excluded.option_value'
+        },
+        mysql: {
+          name: 'MySQL 5.7 / 8.0+ · Port 3306 (pymysql)',
+          dsn: 'mysql+pymysql://user:pass@127.0.0.1:3306/workshop?charset=utf8mb4',
+          sql: 'INSERT INTO ws_options ... ON DUPLICATE KEY UPDATE option_value = VALUES(option_value)'
+        },
+        mariadb: {
+          name: 'MariaDB 10 / 11+ · Port 3306 (pymysql)',
+          dsn: 'mariadb+pymysql://user:pass@127.0.0.1:3306/workshop?charset=utf8mb4',
+          sql: 'INSERT INTO ws_options ... ON DUPLICATE KEY UPDATE option_value = VALUES(option_value)'
+        },
+        postgresql: {
+          name: 'PostgreSQL / Neon · Port 5432 (psycopg2)',
+          dsn: 'postgresql+psycopg2://user:pass@127.0.0.1:5432/workshop',
+          sql: 'INSERT INTO ws_options ... ON CONFLICT (option_name) DO UPDATE SET option_value = EXCLUDED.option_value'
+        },
+        mssql: {
+          name: 'Microsoft SQL Server · Port 1433 (pymssql)',
+          dsn: 'mssql+pymssql://sa:pass@127.0.0.1:1433/workshop',
+          sql: 'MERGE INTO ws_options AS t USING (...) WHEN MATCHED THEN UPDATE ...'
+        },
+        oracle: {
+          name: 'Oracle Database 19c+ · Port 1521 (oracledb)',
+          dsn: 'oracle+oracledb://system:pass@127.0.0.1:1521/?service_name=FREEPDB1',
+          sql: 'MERGE INTO ws_options t USING (SELECT :1 k FROM dual) s ON (t.option_name = s.k) ...'
+        }
+      };
+      var dbCards = document.querySelectorAll('.db-engine-card[data-engine]');
+      var dbInspName = document.getElementById('db-insp-name');
+      var dbInspDsn = document.getElementById('db-insp-dsn');
+      var dbInspSql = document.getElementById('db-insp-sql');
+      var testDbBtn = document.getElementById('test-db-playground-btn');
+
+      function selectDbEngine(key) {
+        var spec = dbSpecs[key] || dbSpecs.sqlite;
+        dbCards.forEach(function (c) {
+          c.classList.toggle('is-selected-db', c.getAttribute('data-engine') === key);
+        });
+        if (dbInspName) dbInspName.textContent = spec.name;
+        if (dbInspDsn) dbInspDsn.textContent = spec.dsn;
+        if (dbInspSql) dbInspSql.textContent = spec.sql;
+      }
+      dbCards.forEach(function (c) {
+        c.addEventListener('click', function () {
+          selectDbEngine(c.getAttribute('data-engine') || 'sqlite');
+        });
+      });
+      selectDbEngine('sqlite');
+
+      if (testDbBtn) {
+        testDbBtn.addEventListener('click', function () {
+          var secEl = document.getElementById('live-runtime');
+          if (secEl) secEl.scrollIntoView({ behavior: 'smooth' });
+          triggerSandboxPreset('database');
+        });
+      }
+
+      // Live Telemetry Polling (/api/framework-status)
+      var syncBtn = document.getElementById('sync-telemetry-btn');
+      var syncLbl = document.getElementById('sync-telemetry-lbl');
+      var heroMetaLine = document.getElementById('hero-meta-line');
+      if (syncBtn) {
+        syncBtn.addEventListener('click', function () {
+          var t0 = performance.now();
+          syncBtn.classList.add('is-syncing');
+          if (syncLbl) syncLbl.textContent = 'Syncing...';
+          fetch(BASE + '/api/framework-status')
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              var ms = Math.max(1, Math.round(performance.now() - t0));
+              if (d && d.ok) {
+                LIVE.db = d.database;
+                LIVE.metrics = d.metrics;
+                LIVE.runtimes = d.runtimes;
+                if (heroMetaLine) {
+                  heroMetaLine.textContent = 'Active root: public_html/' + d.default_project + ' · Active DB: ' + d.database.server_version + ' (' + d.database.table_count + ' tables) · Founder: Delowar Hossen';
+                }
+                var kDb = document.getElementById('kpi-db-title');
+                var kSites = document.getElementById('kpi-sites-title');
+                var kSitesSub = document.getElementById('kpi-sites-sub');
+                var kPl = document.getElementById('kpi-plugins-title');
+                var kRtSub = document.getElementById('kpi-runtimes-sub');
+                if (kDb) kDb.textContent = '6 SQL Engines · ' + d.database.engine;
+                if (kSites) kSites.textContent = d.metrics.public_html_projects + ' Sites · ' + d.metrics.studio_apps + ' Apps';
+                if (kSitesSub) kSitesSub.textContent = d.metrics.baas_collections + ' BaaS Model · ' + d.database.table_count + ' Tables';
+                if (kPl) kPl.textContent = d.metrics.active_plugins + ' Active Plugins';
+                if (kRtSub) kRtSub.textContent = d.os + ' · ' + d.runtimes.length + ' Runtimes';
+                if (syncLbl) syncLbl.textContent = 'Synced · ' + ms + ' ms';
+                renderWorkspaceView(currentWorkspaceView);
+              }
+            })
+            .catch(function () {
+              if (syncLbl) syncLbl.textContent = 'Retry Sync';
+            })
+            .finally(function () {
+              syncBtn.classList.remove('is-syncing');
+            });
+        });
+      }
+
+      // Real Workshop Workspace Preview Switcher (100% Real Data, Zero Mock Screenshots)
+      var prevTitle = document.getElementById('prev-screen-title');
+      var prevUrl = document.getElementById('prev-screen-url');
+      var prevBody = document.getElementById('prev-screen-body');
+      var tourBtns = document.querySelectorAll('.tour-btn');
+      var sideItems = document.querySelectorAll('.ws-prev-nav-item[data-side]');
+
+      function kpiCard(cls, svgPath, lbl, val, sub, valSmall) {
+        return ''
+          + '<div class="ws-prev-kpi">'
+          + '  <span class="ws-prev-kpi-ico ' + cls + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + svgPath + '</svg></span>'
+          + '  <div style="min-width:0;">'
+          + '    <div class="ws-prev-kpi-lbl">' + esc(lbl) + '</div>'
+          + '    <div class="ws-prev-kpi-val tabular"' + (valSmall ? ' style="font-size:14px;"' : '') + '>' + esc(val) + '</div>'
+          + '    <div class="ws-prev-kpi-sub">' + esc(sub) + '</div>'
+          + '  </div>'
+          + '</div>';
+      }
+
+      var ICO_GLOBE = '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/>';
+      var ICO_APP = '<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>';
+      var ICO_DB = '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/>';
+      var ICO_SHIELD = '<path d="M12 3 4 6.5v5.2c0 5.1 3.4 9.1 8 10.3 4.6-1.2 8-5.2 8-10.3V6.5z"/>';
+
+      var currentWorkspaceView = 'overview';
+
+      function setPrevUrl(path) {
+        if (!prevUrl) return;
+        prevUrl.href = path;
+        prevUrl.textContent = path + ' →';
+      }
+
+      function renderWorkspaceView(viewKey) {
+        currentWorkspaceView = viewKey || 'overview';
+        sideItems.forEach(function (el) {
+          el.classList.toggle('is-on', el.getAttribute('data-side') === currentWorkspaceView);
+        });
+        tourBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-view') === currentWorkspaceView);
+        });
+
+        if (viewKey === 'pub') {
+          prevTitle.textContent = 'public_html Hosting & File Manager';
+          setPrevUrl('/ws-admin/public-html');
+          var projRows = (LIVE.projects || []).map(function (p) {
+            return '<div class="ws-prev-row"><strong class="mono">' + esc(p.name) + '</strong><span>' + esc(p.url) + ' &middot; ' + esc(p.size_kb) + ' KB</span></div>';
+          }).join('') || '<div class="ws-prev-row"><span>workshop-framework</span><span>/</span></div>';
+          prevBody.innerHTML = ''
+            + '<div class="ws-prev-kpis">'
+            + kpiCard('sq-blue', ICO_GLOBE, 'Hosted Folders', LIVE.metrics.public_html_projects, 'public_html/', false)
+            + kpiCard('sq-emerald', ICO_APP, 'Serving Mode', 'project_root', 'Active Root', true)
+            + kpiCard('sq-indigo', ICO_DB, 'Domains', LIVE.metrics.domain_bindings, 'Virtual Hosts', false)
+            + kpiCard('sq-amber', ICO_SHIELD, 'Runtimes', LIVE.runtimes.length, 'Polyglot Ready', false)
+            + '</div>'
+            + '<div class="ws-prev-body-grid">'
+            + '  <div class="ws-prev-panel"><h4>public_html Projects</h4><div>' + projRows + '</div></div>'
+            + '  <div class="ws-prev-panel"><h4>Detected Runtimes</h4><div>'
+            +      LIVE.runtimes.slice(0, 4).map(function (r) { return '<div class="ws-prev-row"><strong>' + esc(r) + '</strong><span style="color:#059669;">Active</span></div>'; }).join('')
+            + '  </div></div>'
+            + '</div>';
+          return;
+        }
+
+        if (viewKey === 'studio') {
+          prevTitle.textContent = 'App Studio, BaaS & Plugins';
+          setPrevUrl('/ws-admin/app-studio');
+          var appRows = (LIVE.apps || []).map(function (a) {
+            return '<div class="ws-prev-row"><strong>' + esc(a.name || a.slug) + '</strong><span class="mono">' + esc(a.route) + '</span></div>';
+          }).join('') || '<div class="ws-prev-row"><span>Create your first Blueprint in App Studio</span><span>/apps/*</span></div>';
+          var plRows = (LIVE.plugins || []).map(function (pl) {
+            return '<div class="ws-prev-row"><strong>' + esc(pl.name) + '</strong><span style="color:' + (pl.active ? '#059669' : '#64748b') + ';">' + (pl.active ? 'Active' : 'Inactive') + '</span></div>';
+          }).join('');
+          prevBody.innerHTML = ''
+            + '<div class="ws-prev-kpis">'
+            + kpiCard('sq-blue', ICO_APP, 'Studio Apps', LIVE.metrics.studio_apps, '/apps/<slug>/', false)
+            + kpiCard('sq-indigo', ICO_DB, 'BaaS Models', LIVE.metrics.baas_collections, '/ws-json/app/v1/', false)
+            + kpiCard('sq-emerald', ICO_SHIELD, 'Active Plugins', LIVE.metrics.active_plugins, 'Python Hooks', false)
+            + kpiCard('sq-amber', ICO_GLOBE, 'Actions / Filters', LIVE.metrics.registered_actions + '/' + LIVE.metrics.registered_filters, 'Registered', false)
+            + '</div>'
+            + '<div class="ws-prev-body-grid">'
+            + '  <div class="ws-prev-panel"><h4>Mounted Studio Applications</h4><div>' + appRows + '</div></div>'
+            + '  <div class="ws-prev-panel"><h4>Loaded Python Plugins</h4><div>' + plRows + '</div></div>'
+            + '</div>';
+          return;
+        }
+
+        if (viewKey === 'db') {
+          prevTitle.textContent = '6-Engine Database & SQL Studio';
+          setPrevUrl('/ws-admin/database');
+          var dbRows = (LIVE.db.all_engines || []).map(function (d) {
+            var st = d.is_active ? 'Active' : (d.ready ? 'Ready' : 'Selectable');
+            var col = d.is_active ? '#059669' : '#2563eb';
+            return '<div class="ws-prev-row"><strong>' + esc(d.label) + '</strong><span class="mono">' + esc(d.driver) + (d.port ? ' :' + d.port : '') + ' &middot; <span style="color:' + col + ';font-weight:700;">' + st + '</span></span></div>';
+          }).join('');
+          prevBody.innerHTML = ''
+            + '<div class="ws-prev-kpis">'
+            + kpiCard('sq-blue', ICO_DB, 'Active Engine', LIVE.db.engine, LIVE.db.server_version, true)
+            + kpiCard('sq-emerald', ICO_APP, 'SQL Engines', '6', 'SQLite to Oracle', false)
+            + kpiCard('sq-indigo', ICO_GLOBE, 'Schema Tables', LIVE.db.table_count, LIVE.db.total_rows + ' Total Rows', false)
+            + kpiCard('sq-amber', ICO_SHIELD, 'DB Storage', LIVE.db.storage_size, 'Live Storage', false)
+            + '</div>'
+            + '<div class="ws-prev-panel"><h4>All 6 Supported SQL Database Engines</h4><div>' + dbRows + '</div></div>';
+          return;
+        }
+
+        if (viewKey === 'plugins') {
+          prevTitle.textContent = 'Native Python Plugin & Hook Engine';
+          setPrevUrl('/ws-admin/plugins');
+          var pluginRows = (LIVE.plugins || []).map(function (pl) {
+            return '<div class="ws-prev-row"><strong>' + esc(pl.name) + '</strong><span style="color:' + (pl.active ? '#059669' : '#64748b') + ';font-weight:700;">' + (pl.active ? 'Active' : 'Inactive') + '</span></div>';
+          }).join('') || '<div class="ws-prev-row"><span>ws-content/plugins/</span><span>Python Modules</span></div>';
+          prevBody.innerHTML = ''
+            + '<div class="ws-prev-kpis">'
+            + kpiCard('sq-blue', ICO_APP, 'Active Plugins', LIVE.metrics.active_plugins, LIVE.metrics.total_plugins + ' Installed', false)
+            + kpiCard('sq-emerald', ICO_GLOBE, 'Hook Actions', LIVE.metrics.registered_actions, 'ws_includes.hooks', false)
+            + kpiCard('sq-indigo', ICO_DB, 'Filters', LIVE.metrics.registered_filters, 'Pipeline Transforms', false)
+            + kpiCard('sq-amber', ICO_SHIELD, 'Shortcodes', LIVE.metrics.shortcodes, 'Template Tags', false)
+            + '</div>'
+            + '<div class="ws-prev-panel"><h4>Installed Python Plugins</h4><div>' + pluginRows + '</div></div>';
+          return;
+        }
+
+        if (viewKey === 'security') {
+          prevTitle.textContent = 'Enterprise Security Shield (WAF & RBAC)';
+          setPrevUrl('/ws-admin/security');
+          prevBody.innerHTML = ''
+            + '<div class="ws-prev-kpis">'
+            + kpiCard('sq-emerald', ICO_SHIELD, 'WAF Shield', LIVE.security.waf_enabled ? 'Enabled' : 'Paused', LIVE.security.firewall_mode, true)
+            + kpiCard('sq-blue', ICO_APP, 'Auth Hash', 'PBKDF2', 'SHA-256 Salted', true)
+            + kpiCard('sq-indigo', ICO_GLOBE, 'Admin Users', LIVE.metrics.users, 'RBAC Enforced', false)
+            + kpiCard('sq-amber', ICO_DB, 'BaaS Keys', LIVE.metrics.api_keys, 'Scoped Bearer', false)
+            + '</div>'
+            + '<div class="ws-prev-panel"><h4>Active Protection Rules</h4><div>'
+            + '<div class="ws-prev-row"><strong>SQL Injection &amp; XSS Filter</strong><span style="color:#059669;font-weight:700;">Blocking</span></div>'
+            + '<div class="ws-prev-row"><strong>Path Traversal &amp; .env Leak Guard</strong><span style="color:#059669;font-weight:700;">Enforced</span></div>'
+            + '<div class="ws-prev-row"><strong>Nonce &amp; Session SameSite Cookies</strong><span style="color:#059669;font-weight:700;">Verified</span></div>'
+            + '</div></div>';
+          return;
+        }
+
+        if (viewKey === 'desktop') {
+          prevTitle.textContent = 'Desktop Packager & Edge HTTPS Tunnels';
+          setPrevUrl('/ws-admin/app-builder');
+          prevBody.innerHTML = ''
+            + '<div class="ws-prev-kpis">'
+            + kpiCard('sq-blue', ICO_APP, 'Windows', '.exe / MSI', 'Standalone Binary', true)
+            + kpiCard('sq-indigo', ICO_GLOBE, 'macOS', '.dmg / .app', 'Universal Build', true)
+            + kpiCard('sq-emerald', ICO_DB, 'Linux', '.AppImage', 'Portable Package', true)
+            + kpiCard('sq-amber', ICO_SHIELD, 'HTTPS Edge', 'Cloudflare', 'Zero-Config Tunnel', true)
+            + '</div>'
+            + '<div class="ws-prev-panel"><h4>Desktop &amp; Tunnel Targets</h4><div>'
+            + '<div class="ws-prev-row"><strong>Native Packager (Desktop/)</strong><span class="mono">ws_admin.includes.class_ws_app_builder</span></div>'
+            + '<div class="ws-prev-row"><strong>Tunnel Manager (Tunnel/)</strong><span class="mono">Cloudflare / ngrok / SSH</span></div>'
+            + '</div></div>';
+          return;
+        }
+
+        // Default: Control Plane Overview
+        prevTitle.textContent = 'Control Plane Overview';
+        setPrevUrl('/ws-admin/');
+        prevBody.innerHTML = ''
+          + '<div class="ws-prev-kpis">'
+          + kpiCard('sq-blue', ICO_GLOBE, 'public_html Sites', LIVE.metrics.public_html_projects, 'Folder Isolated', false)
+          + kpiCard('sq-emerald', ICO_APP, 'Studio Apps', LIVE.metrics.studio_apps, LIVE.metrics.baas_collections + ' BaaS Model', false)
+          + kpiCard('sq-indigo', ICO_DB, 'SQL Tables', LIVE.db.table_count, LIVE.db.engine + ' Active', false)
+          + kpiCard('sq-amber', ICO_SHIELD, 'Active Plugins', LIVE.metrics.active_plugins, 'WAF ' + LIVE.security.firewall_mode, false)
+          + '</div>'
+          + '<div class="ws-prev-body-grid">'
+          + '  <div class="ws-prev-panel">'
+          + '    <h4>Framework Execution Pipeline</h4>'
+          + '    <svg viewBox="0 0 320 96" style="width:100%;height:96px;display:block;" aria-hidden="true">'
+          + '      <defs><linearGradient id="wsSpark" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb" stop-opacity="0.22"/><stop offset="100%" stop-color="#2563eb" stop-opacity="0"/></linearGradient></defs>'
+          + '      <path d="M0,76 C40,68 65,44 105,48 C145,52 175,24 215,32 C255,40 285,18 320,14 L320,96 L0,96 Z" fill="url(#wsSpark)"/>'
+          + '      <path d="M0,76 C40,68 65,44 105,48 C145,52 175,24 215,32 C255,40 285,18 320,14" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>'
+          + '    </svg>'
+          + '    <div style="font-size:11.5px;color:#64748b;">Python ' + esc(LIVE.python_version) + ' WSGI &middot; ' + LIVE.metrics.registered_actions + ' Actions &middot; ' + LIVE.metrics.registered_filters + ' Filters</div>'
+          + '  </div>'
+          + '  <div class="ws-prev-panel"><h4>Active Subsystems</h4><div>'
+          + '    <div class="ws-prev-row"><strong>Database Engine</strong><span style="color:#059669;font-weight:700;">' + esc(LIVE.db.engine) + ' (1/6)</span></div>'
+          + '    <div class="ws-prev-row"><strong>WAF Shield</strong><span style="color:#059669;font-weight:700;">' + (LIVE.security.waf_enabled ? 'Enabled' : 'Paused') + '</span></div>'
+          + '    <div class="ws-prev-row"><strong>Posts / Pages</strong><span class="tabular">' + LIVE.metrics.published_posts + ' / ' + LIVE.metrics.published_pages + '</span></div>'
+          + '    <div class="ws-prev-row"><strong>Users</strong><span class="tabular">' + LIVE.metrics.users + ' Admin</span></div>'
+          + '  </div></div>'
+          + '</div>';
+      }
+
+      renderWorkspaceView('overview');
+
+      tourBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          renderWorkspaceView(btn.getAttribute('data-view') || 'overview');
+        });
+      });
+      sideItems.forEach(function (el) {
+        el.addEventListener('click', function () {
+          renderWorkspaceView(el.getAttribute('data-side') || 'overview');
+        });
+      });
+
+      // Live Python Sandbox
+      var sandboxForm = document.getElementById('sandbox-form');
+      var opInput = document.getElementById('op-select');
+      var presetBtns = document.querySelectorAll('.preset-btn');
+      var sandboxResult = document.getElementById('sandbox-result');
+      var sandboxLatency = document.getElementById('sandbox-latency');
+      var copySandboxBtn = document.getElementById('copy-sandbox-btn');
+
+      function highlightJson(obj) {
+        var raw = JSON.stringify(obj, null, 2);
+        var s = esc(raw);
+        return s.replace(/("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)/g, function (match) {
+          var cls = 'json-num';
+          if (match.charAt(0) === '"') {
+            cls = /:$/.test(match) ? 'json-key' : 'json-str';
+          } else if (/true|false/.test(match)) {
+            cls = 'json-bool';
+          } else if (/null/.test(match)) {
+            cls = 'json-null';
+          }
+          return '<span class="' + cls + '">' + match + '</span>';
+        });
+      }
+
+      function runSandbox() {
+        if (!sandboxForm) return;
+        sandboxLatency.textContent = 'Running...';
+        var fd = new FormData(sandboxForm);
+        fetch(BASE + '/api/framework-demo', {
+          method: 'POST',
+          body: new URLSearchParams(fd)
+        })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          sandboxLatency.textContent = '200 OK · ' + (d.elapsed_ms || 0) + ' ms';
+          sandboxResult.innerHTML = highlightJson(d);
+        })
+        .catch(function (err) {
+          sandboxLatency.textContent = 'Error';
+          sandboxResult.textContent = String(err);
+        });
+      }
+
+      function triggerSandboxPreset(op) {
+        presetBtns.forEach(function (b) {
+          b.classList.toggle('is-active', (b.getAttribute('data-op') || 'context') === op);
+        });
+        if (opInput) opInput.value = op;
+        runSandbox();
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          triggerSandboxPreset(btn.getAttribute('data-op') || 'context');
+        });
+      });
+
+      if (sandboxForm) {
+        sandboxForm.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          runSandbox();
+        });
+      }
+
+      if (copySandboxBtn) {
+        copySandboxBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(sandboxResult.textContent).then(function () {
+              copySandboxBtn.textContent = 'Copied';
+              setTimeout(function () { copySandboxBtn.textContent = 'Copy'; }, 1500);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      // Populate initial live JSON response cleanly
+      runSandbox();
+
+      // GPU Scroll Reveal
+      var reveals = document.querySelectorAll('.reveal-ready');
+      if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-visible');
+              obs.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { obs.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    })();
+  </script>
+</body>
+</html>

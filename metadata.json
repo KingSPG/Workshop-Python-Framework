@@ -1,0 +1,6 @@
+{
+  "name": "Workshop CMS",
+  "description": "Workshop — Dedicated Python Web & Application Framework with App Studio, BaaS models, cPanel public_html hosting, and multi-engine SQL tooling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
